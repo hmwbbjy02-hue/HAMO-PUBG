@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAMO STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f0f1a;color:#fff;font-family:Arial;text-align:center;padding-bottom:90px}
+a{color:#fff;text-decoration:none}
+.top{background:#1a1a2e;padding:14px;border-bottom:1px solid #2a2a4a}
+.top1{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo span{color:#f5c518}
+.login-btn{background:#f5c518;color:#000;padding:11px 14px;border-radius:12px;font-weight:900;border:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.card2{background:#1e1e32;border:1px solid #2a2a4a;border-radius:18px;overflow:hidden;position:relative}
+.card2.hot{border:2px solid #f5c518}
+.card2 .img{height:105px;display:flex;align-items:center;justify-content:center;font-size:58px}
+.c1 .img{background:#ff7a00}.c2 .img{background:#0077ff}.c3 .img{background:#e6b800}.c4 .img{background:#7c3aed}.c5 .img{background:#ff2d55}.c6 .img{background:#00a86b}
+.card2 b{display:block;margin:10px 0 2px}.card2 .price{color:#f5c518;font-weight:900;font-size:20px;margin-bottom:10px}
+.card2 .buy{background:#f5c518;color:#000;display:block;margin:6px 8px 10px;padding:12px;border-radius:12px;font-weight:900}
+.badge{position:absolute;top:8px;left:8px;background:#f5c518;color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px}
+.btn{width:100%;padding:14px;border-radius:12px;font-weight:900;margin-top:12px;font-size:16px;display:block;cursor:pointer;border:0}
+.box{background:#1a1a2e;border:2px solid #f5c518;border-radius:22px;padding:20px;margin:14px;text-align:right}
+.box h2{text-align:center;margin:0 0 10px}
+.box label{display:block;font-weight:900;font-size:14px;margin:16px 0 0;text-align:right}
+.box input{display:block;width:100%;padding:14px;border-radius:12px;border:1px solid #2a2a4a;background:#0f0f1a;color:#fff;font-size:16px;outline:none;text-align:center;margin:8px 0 0}
+.err{color:#ff5e8a;font-weight:900;font-size:14px;min-height:18px;text-align:center}
+.wheel-wrap{position:relative;width:240px;height:240px;margin:16px auto}
+.wheel-outer{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f5c518 0 45deg,#ff6b00 45deg 90deg,#25D366 90deg 135deg,#1877F2 135deg 180deg,#e91e63 180deg 225deg,#9c27b0 225deg 270deg,#00bcd4 270deg 315deg,#333 315deg 360deg);border:6px solid #fff;transition:transform 4s cubic-bezier(.17,.67,.21,1)}
+.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;border:4px solid #f5c518}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;display:flex;border-top:1px solid #2a2a4a;padding:10px 0;z-index:20}
+.bottom button{flex:1;background:none;border:0;color:#888;font-size:12px;cursor:pointer}
+.small{color:#888;font-size:12px;line-height:1.7;text-align:center}
+.payModal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center;z-index:100}
+.payBox{background:#1a1a2e;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:16px}
+.payHead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px}
+.payOpt{display:flex;gap:10px;margin-top:12px}.payOpt button{flex:1;padding:13px 6px;border-radius:14px;font-weight:900;font-size:13px;border:0;cursor:pointer}
+#page-login{display:block}
+#page-store{display:none}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="top1">
+<div class="logo">HAMO <span>STORE</span> 🎮</div>
+<button onclick="goLogin()" class="login-btn">دخول / تسجيل 🔑</button>
+<button onclick="doLogout()" style="background:#333;color:#fff;border:0;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:900;cursor:pointer">خروج</button>
+</div></div>
+
+<!-- 1 - الدخول -->
+<div id="page-login">
+<div class="box">
+<h2>👋 أهلا بيك في HAMO STORE</h2>
+<p class="small">سجل مرة واحدة - هتفضل متسجل علطول</p>
+<label>📱 رقم الهاتف *</label>
+<input id="loginPhone" placeholder="01... - 11 رقم" inputmode="numeric" maxlength="11">
+<label>🆔 ID ببجي *</label>
+<input id="loginId" placeholder="مثال: 2457815438" inputmode="numeric">
+<label>👤 اسمك في اللعبة *</label>
+<input id="loginName" placeholder="اكتب اسمك في ببجي">
+<p id="loginError2" class="err"></p>
+<button class="btn" onclick="doLogin()" style="background:#25D366;color:#fff">🔑 تسجيل دخول - ادخل على البطاقات وعجلة الحظ ⬇️</button>
+<p class="small">الدخول لازم برقم 11 رقم ويبدأ بـ 01 وكل البيانات كاملة</p>
+</div>
+</div>
+
+<!-- 2 - المتجر -->
+<div id="page-store">
+<h3>🔥 PUBG - شحن الشدات</h3>
+<div class="grid">
+<div class="card2 c1"><div class="img">🔥</div><b>60 شدة</b><div class="price">EGP 62.26</div><button class="buy btn" onclick="openPay('60 شدة','EGP 62.26')" style="margin:6px 8px 10px">اشتري وادفع</button></div>
+<div class="card2 c2 hot"><span class="badge">الأكثر مبيعا 🔥</span><div class="img">💎</div><b>325 شدة</b><div class="price">EGP 313.84</div><button class="buy btn" onclick="openPay('325 شدة','EGP 313.84')" style="margin:6px 8px 10px">اشتري وادفع</button></div>
+<div class="card2 c3"><div class="img">👑</div><b>660 شدة</b><div class="price">EGP 628.32</div><button class="buy btn" onclick="openPay('660 شدة','EGP 628.32')" style="margin:6px 8px 10px">اشتري وادفع</button></div>
+<div class="card2 c4"><div class="img">🚀</div><b>1800 شدة</b><div class="price">EGP 1,708.43</div><button class="buy btn" onclick="openPay('1800 شدة','EGP 1,708.43')" style="margin:6px 8px 10px">اشتري وادفع</button></div>
+<div class="card2 c5"><div class="img">⭐</div><b>3850 شدة</b><div class="price">EGP 3,178.32</div><button class="buy btn" onclick="openPay('3850 شدة','EGP 3,178.32')" style="margin:6px 8px 10px">اشتري وادفع</button></div>
+<div class="card2 c6"><div class="img">🏆</div><b>8100 شدة</b><div class="price">EGP 6,835.79</div><button class="buy btn" onclick="openPay('8100 شدة','EGP 6,835.79')" style="margin:6px 8px 10px">اشتري وادفع</button></div>
+</div>
+
+<!-- العجلة - آخر حاجة في الصفحة -->
+<div class="box">
+<h2>🎡 عجلة الحظ - لف واكسب</h2>
+<p class="small">ليك 3 لفات بس كل يوم</p>
+<div class="wheel-wrap"><div id="wheel" class="wheel-outer"></div><div class="wheel-center">🎁</div></div>
+<p id="wheelResult" style="color:#f5c518;font-weight:900;min-height:20px;text-align:center"></p>
+<p id="spinLeft" style="font-weight:900;text-align:center">فاضلك: 3 لفات النهارده</p>
+<button class="btn" onclick="spinWheel()" id="spinBtn" style="background:#f5c518;color:#000">🎡 لف العجلة - فاضل 3</button>
+<div id="myPrizesBox"></div>
+</div>
+<!-- هنا كان النموذج - اتشال كله -->
+</div>
+
+<!-- مودال دفع واحد بس -->
+<div id="payModal" class="payModal"><div class="payBox">
+<div class="payHead"><button onclick="closePay()" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">✕</button><span id="payTitle">325 شدة - EGP 313.84</span><span></span></div>
+<div class="payOpt">
+<button onclick="openOrange()" style="background:#FF7900;color:#fff">🟠<br>أورانج كاش</button>
+<button onclick="openVodafone()" style="background:#E60000;color:#fff">🔴<br>فودافون كاش</button>
+<button onclick="openInsta()" style="background:#fff;color:#111">💜<br>انستا باي</button>
+</div>
+<p class="small">التحويل على: 01208398454</p>
+<button class="btn" onclick="confirmPay()" style="background:#25D366;color:#fff">✅ حولت من التطبيق - أكد على واتساب 📲</button>
+</div></div>
+
+<div class="bottom">
+<button onclick="goStore()">🏠<br>الرئيسية</button>
+<button onclick="goStore()">🎁<br>العروض</button>
+<button onclick="goStore()">🎡<br>الهدايا</button>
+<button onclick="goLogin()">👤<br>الحساب</button>
+</div>
+
+<script>
+var curCard="325 شدة", curPrice="EGP 313.84";
+function showStore(){ document.getElementById("page-store").style.display="block"; document.getElementById("page-login").style.display="none"; window.scrollTo(0,0); }
+function goLogin(){ document.getElementById("page-store").style.display="none"; document.getElementById("page-login").style.display="block"; window.scrollTo(0,0); }
+function goStore(){ try{ if(localStorage.getItem("hamo_logged")==="yes"){ showStore(); return; } }catch(e){} goLogin(); }
+function doLogout(){ try{ localStorage.removeItem("hamo_logged"); }catch(e){} goLogin(); }
+function openPay(card,price){ curCard=card; curPrice=price; document.getElementById("payTitle").innerText=card+" - "+price; document.getElementById("payModal").style.display="flex"; }
+function closePay(){ document.getElementById("payModal").style.display="none"; }
+function openOrange(){ try{navigator.clipboard.writeText("01208398454")}catch(e){} window.location.href="intent://#Intent;package=com.orange.myorange;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end"; setTimeout(function(){ window.location.href="intent://#Intent;package=com.orange.maxit;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end"; },800); setTimeout(function(){ window.location.href="https://orange.eg/"; },1600); }
+function openVodafone(){ window.location.href="intent://#Intent;package=com.emeint.android.myservices;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end"; }
+function openInsta(){ window.location.href="intent://#Intent;package=com.egyptianbanks.instapay;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end"; }
+function getVal(id){var el=document.getElementById(id);return el?el.value.trim():""}
+function getSaved(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function doLogin(){ var phone=getVal("loginPhone"), id=getVal("loginId"), name=getVal("loginName"); if(!phone||phone.length!==11||!/^[0-9]+$/.test(phone)||phone.substring(0,2)!=="01"){ document.getElementById("loginError2").innerText="⛔ رقم الهاتف لازم 11 رقم ويبدأ بـ 01"; return; } if(!id){ document.getElementById("loginError2").innerText="⛔ اكتب 🆔 ID ببجي"; return; } if(!name){ document.getElementById("loginError2").innerText="⛔ اكتب اسمك في اللعبة"; return; } try{localStorage.setItem("hamo_phone",phone);localStorage.setItem("hamo_id",id);localStorage.setItem("hamo_name",name);localStorage.setItem("hamo_logged","yes");}catch(e){} showStore(); }
+function getData(){ return {phone:getVal("loginPhone")||getSaved("hamo_phone"), id:getVal("loginId")||getSaved("hamo_id"), name:getVal("loginName")||getSaved("hamo_name")}; }
+function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function getSpinCount(){try{if(localStorage.getItem("hamo_wheel_date")!==todayKey())return 0;return parseInt(localStorage.getItem("hamo_wheel_count")||"0")||0}catch(e){return 0}}
+function getPrizes(){try{if(localStorage.getItem("hamo_wheel_date")!==todayKey())return [];return JSON.parse(localStorage.getItem("hamo_wheel_prizes")||"[]")}catch(e){return []}}
+var isSpinning=false;
+function updateWheelUI(){ var used=getSpinCount(),left=3-used;if(left<0)left=0; document.getElementById("spinLeft").innerText="فاضلك: "+left+" لفات النهارده"; var btn=document.getElementById("spinBtn"); if(btn){ if(left<=0) btn.innerText="⛔ خلصت 3 لفات النهارده - جرب بكرة 🎡"; else if(!isSpinning) btn.innerText="🎡 لف العجلة - فاضل "+left; } var box=document.getElementById("myPrizesBox"),prizes=getPrizes(); if(box&&prizes.length) box.innerHTML='<div style="background:#0f2a1a;border:1px solid #25D366;border-radius:12px;padding:10px;margin-top:10px;font-size:14px;color:#7CFC9A"><b>جوايزك النهارده:</b><br>'+prizes.map(function(p){return "• "+p}).join("<br>")+'</div>'; }
+function spinWheel(){ if(isSpinning) return; var used=getSpinCount(); if(used>=3){alert("⛔ خلصت 3 لفات النهارده - جرب بكرة 🎡");updateWheelUI();return} isSpinning=true; document.getElementById("spinBtn").innerText="جاري اللف... ⏳"; document.getElementById("wheel").style.transform="rotate("+(360*5+Math.floor(Math.random()*360))+"deg)"; setTimeout(function(){ var prizes=["خصم 3% 🎁","خصم 2% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 1% 🎁","1 شدة ✨","حظ أوفر 😅","خصم 3% 🎁"]; var prize=prizes[Math.floor(Math.random()*prizes.length)]; var all=getPrizes();all.push(prize); try{localStorage.setItem("hamo_wheel_date",todayKey());localStorage.setItem("hamo_wheel_count",used+1);localStorage.setItem("hamo_wheel_prizes",JSON.stringify(all));}catch(e){} document.getElementById("wheelResult").innerText="🎉 كسبت: "+prize; isSpinning=false;updateWheelUI(); },4100); }
+updateWheelUI();
+function confirmPay(){ var d=getData(); if(!d.phone||d.phone.length!==11||!d.id||!d.name){ alert("⛔ كمل بياناتك الأول - رقم 11 رقم + 🆔 + اسم اللاعب"); goLogin(); return; } var prizes=getPrizes().join(" | "); var msg="أهلا HAMO 🔥%0A🆔 ID التسجيل: "+d.id+"%0A📱 رقم الهاتف: "+d.phone+"%0A👤 اسم اللاعب: "+d.name+"%0A🎮 ID ببجي: "+d.id+"%0A----------------%0A💳 الكارت: "+curCard+"%0A💰 المبلغ: "+curPrice+"%0A📤 التحويل على: 01208398454%0A✅ حولت من التطبيق - أكد الشحن"; if(prizes) msg+="🎡 جوايز العجلة: "+prizes+"%0A"; window.open("https://wa.me/201103160633?text="+msg,"_blank"); }
+try{ if(localStorage.getItem("hamo_logged")==="yes"){ document.getElementById("loginPhone").value=localStorage.getItem("hamo_phone")||""; document.getElementById("loginId").value=localStorage.getItem("hamo_id")||""; document.getElementById("loginName").value=localStorage.getItem("hamo_name")||""; showStore(); } }catch(e){}
+</script>
+</body>
+</html>
